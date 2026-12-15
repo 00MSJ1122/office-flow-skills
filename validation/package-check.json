@@ -1,0 +1,23 @@
+{
+  "metadata": [
+    {
+      "skill": "github-lowstar-scout",
+      "short_description_chars": 38
+    },
+    {
+      "skill": "office-meeting-actions",
+      "short_description_chars": 36
+    },
+    {
+      "skill": "office-sheet-audit",
+      "short_description_chars": 35
+    },
+    {
+      "skill": "office-sop-builder",
+      "short_description_chars": 37
+    }
+  ],
+  "relative_links": "checked",
+  "source_hashes": "checked",
+  "failures": []
+}

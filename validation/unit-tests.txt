@@ -1,0 +1,45 @@
+test_ambiguous_column_selection_rejected (test_csv.CsvTests) ... ok
+test_composite_keys (test_csv.CsvTests) ... ok
+test_duplicate_and_empty_headers_reported (test_csv.CsvTests) ... ok
+test_duplicate_key_and_conflict_are_flagged_without_dropping_rows (test_csv.CsvTests) ... ok
+test_encoding_must_be_explicit_when_not_utf8 (test_csv.CsvTests) ... ok
+test_formula_detection_keeps_negative_numbers (test_csv.CsvTests) ... ok
+test_input_cannot_be_overwritten_by_report_even_with_force (test_csv.CsvTests) ... ok
+test_leading_zero_identifiers_remain_distinct_and_source_unchanged (test_csv.CsvTests) ... ok
+test_malformed_csv_and_empty_file_fail_clearly (test_csv.CsvTests) ... ok
+test_multiline_record_tracks_physical_lines (test_csv.CsvTests) ... ok
+test_numeric_format_does_not_silently_convert_currency_or_percent (test_csv.CsvTests) ... ok
+test_output_excludes_values_from_issue_samples (test_csv.CsvTests) ... ok
+test_row_limit_sets_partial (test_csv.CsvTests) ... ok
+test_sample_limit_bounds_report_but_counts_all_issues (test_csv.CsvTests) ... ok
+test_whitespace_and_missing_fields_are_blanks_not_zero (test_csv.CsvTests) ... ok
+test_49_is_included_and_pin_is_a_commit (test_scout.ScoutTests) ... ok
+test_50_is_excluded_before_tree_fetch (test_scout.ScoutTests) ... ok
+test_archived_is_excluded (test_scout.ScoutTests) ... ok
+test_branch_with_slash_is_encoded (test_scout.ScoutTests) ... ok
+test_custom_license_needs_review (test_scout.ScoutTests) ... ok
+test_custom_upper_bound_is_exclusive (test_scout.ScoutTests) ... ok
+test_invalid_names_rejected (test_scout.ScoutTests) ... ok
+test_invalid_star_values_are_not_eligible (test_scout.ScoutTests) ... ok
+test_main_rejects_invalid_numeric_limits (test_scout.ScoutTests) ... ok
+test_markdown_escapes_untrusted_table_characters (test_scout.ScoutTests) ... ok
+test_missing_license_needs_review (test_scout.ScoutTests) ... ok
+test_nested_license_does_not_substitute_for_root_license (test_scout.ScoutTests) ... ok
+test_no_redirect_policy_does_not_forward_request (test_scout.ScoutTests) ... ok
+test_output_wont_overwrite_existing_file_or_contact_network (test_scout.ScoutTests) ... ok
+test_partial_run_is_saved_and_exits_two (test_scout.ScoutTests) ... ok
+test_readme_only_is_not_a_skill (test_scout.ScoutTests) ... ok
+test_search_preserves_incomplete_flag_and_deduplicates (test_scout.ScoutTests) ... ok
+test_search_result_is_rechecked_after_star_change (test_scout.ScoutTests) ... ok
+test_search_zero_results_is_complete (test_scout.ScoutTests) ... ok
+test_symlinks_bad_paths_and_case_variants_are_not_entries (test_scout.ScoutTests) ... ok
+test_tree_failure_preserves_metadata_and_commit (test_scout.ScoutTests) ... ok
+test_truncated_tree_cannot_prove_a_skill_is_absent (test_scout.ScoutTests) ... ok
+test_truncated_tree_marks_report_partial (test_scout.ScoutTests) ... ok
+test_unknown_completeness_needs_review (test_scout.ScoutTests) ... ok
+test_zero_stars_is_eligible (test_scout.ScoutTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.100s
+
+OK

@@ -1,0 +1,4 @@
+interface:
+  display_name: "会议纪要转待办"
+  short_description: "提取有来源的会议决策和行动项，核对负责人、日期、进度与冲突，避免虚构承诺"
+  default_prompt: "用 $office-meeting-actions 整理下面的会议记录，列出有依据的待办和需要确认的日期。"

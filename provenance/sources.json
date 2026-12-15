@@ -1,0 +1,100 @@
+{
+  "bundle": "office-flow-skills",
+  "version": "1.0.0",
+  "focus": "office-automation",
+  "checked_at": "2026-12-15T11:44:24.585Z",
+  "star_rule": "repository stars < 50 (exclusive)",
+  "primary_skills": [
+    "office-meeting-actions",
+    "office-sheet-audit",
+    "office-sop-builder"
+  ],
+  "bonus_skills": [
+    "github-lowstar-scout"
+  ],
+  "sources": [
+    {
+      "repo": "xcl2005/github-skill-curator",
+      "source": "SKILL.md",
+      "remix": "github-lowstar-scout",
+      "commit": "ea14d13c8225c9e56d5545e7aa622be8a97b3cb7",
+      "tree": "38071c169f4f7c30b38c72e2431ae7677919d997",
+      "repository_url": "https://github.com/xcl2005/github-skill-curator",
+      "source_url": "https://github.com/xcl2005/github-skill-curator/blob/ea14d13c8225c9e56d5545e7aa622be8a97b3cb7/SKILL.md",
+      "license_url": "https://github.com/xcl2005/github-skill-curator/blob/ea14d13c8225c9e56d5545e7aa622be8a97b3cb7/LICENSE",
+      "license": "MIT",
+      "stars": 1,
+      "stars_checked_at": "2026-12-15T11:44:24.585Z",
+      "original_sha256": "1ae2ee7284b2dd08e98dc323bef043c6aa7532a3842fb389c1298157592caa51",
+      "changes": [
+        "把高星偏好的广泛 Skill 治理改为严格少于上限的候选筛选。",
+        "新增无第三方依赖脚本；二次核验星标、固定提交、识别截断树并保存部分结果。",
+        "取消自动安装、跨任务路由和大而全的生命周期管理。"
+      ]
+    },
+    {
+      "repo": "SkillMedev/skills",
+      "source": "skills/meeting-notes-to-actions/SKILL.md",
+      "remix": "office-meeting-actions",
+      "commit": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+      "tree": "a8badbe059cdc262823ba0753dc09c56168ec1fc",
+      "repository_url": "https://github.com/SkillMedev/skills",
+      "source_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/meeting-notes-to-actions/SKILL.md",
+      "license_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/LICENSE",
+      "license": "MIT",
+      "stars": 30,
+      "stars_checked_at": "2026-12-15T11:44:24.585Z",
+      "original_sha256": "b6494499ea8aad536ba9bbfee69ec0aceb955812e466b1c6935bf1364fbf5bfc",
+      "changes": [
+        "将“we should”等试探性表达从已确认待办中分离。",
+        "添加原始来源编号、日期双列、明确更新与冲突区分、多人责任及取消任务处理。",
+        "不再默认推断 Not started，也不强制摘要句数；附中文示例与 CSV 列模板。"
+      ]
+    },
+    {
+      "repo": "SkillMedev/skills",
+      "source": "skills/spreadsheet-model-builder/SKILL.md",
+      "remix": "office-sheet-audit",
+      "commit": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+      "tree": "a8badbe059cdc262823ba0753dc09c56168ec1fc",
+      "repository_url": "https://github.com/SkillMedev/skills",
+      "source_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/spreadsheet-model-builder/SKILL.md",
+      "license_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/LICENSE",
+      "license": "MIT",
+      "stars": 30,
+      "stars_checked_at": "2026-12-15T11:44:24.585Z",
+      "original_sha256": "43dcf3981c9c9ea4e36403bfb2d7e157688cf6b991a828596eb92a0e14897012",
+      "changes": [
+        "把固定五表和绝对禁用规则改为与复杂度、单位和业务口径相匹配的表格核对流程。",
+        "保留前导零、区分空白与 0、冲突去重先报告；公式结构常量与业务假设分别判断。",
+        "新增只读 CSV 分析脚本、中文异常示例和实际重算状态说明。"
+      ]
+    },
+    {
+      "repo": "SkillMedev/skills",
+      "source": "skills/process-doc/SKILL.md",
+      "remix": "office-sop-builder",
+      "commit": "97a13607d669157a4a16d5ba79b77f208319f7b9",
+      "tree": "a8badbe059cdc262823ba0753dc09c56168ec1fc",
+      "repository_url": "https://github.com/SkillMedev/skills",
+      "source_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/process-doc/SKILL.md",
+      "license_url": "https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/LICENSE",
+      "license": "MIT",
+      "stars": 30,
+      "stars_checked_at": "2026-12-15T11:44:24.585Z",
+      "original_sha256": "422f48450b0745a2f258d03dce9634cdaf1c134c368b65ecde1c353ba13938fa",
+      "changes": [
+        "用户要求 SOP 时直接交付草稿，不因固定频次门槛或 5–15 步限制拒绝。",
+        "金额、审批、联系人等只写有来源事实，未知项显式保留；明确异常、重复与完成条件。",
+        "区分草稿、文档走读和真人实操，附报销审批边界示例和可复用模板。"
+      ]
+    }
+  ],
+  "display_name": "Office Flow Skills",
+  "previous_bundle": "lowstar-skill-remix",
+  "renamed_skills": {
+    "meeting-actions-evidence": "office-meeting-actions",
+    "spreadsheet-office-qa": "office-sheet-audit",
+    "sop-from-evidence": "office-sop-builder"
+  }
+}

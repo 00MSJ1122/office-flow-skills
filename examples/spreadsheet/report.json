@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "file": "input.csv",
+  "encoding": "utf-8-sig",
+  "delimiter": ",",
+  "partial": false,
+  "rows_scanned": 8,
+  "header": [
+    "编号",
+    "部门",
+    "金额",
+    "说明"
+  ],
+  "duplicate_headers": [],
+  "empty_header_columns": [],
+  "columns": [
+    {
+      "column": 1,
+      "header": "编号",
+      "blank_or_missing": 0
+    },
+    {
+      "column": 2,
+      "header": "部门",
+      "blank_or_missing": 0
+    },
+    {
+      "column": 3,
+      "header": "金额",
+      "blank_or_missing": 1
+    },
+    {
+      "column": 4,
+      "header": "说明",
+      "blank_or_missing": 0
+    }
+  ],
+  "issues": {
+    "duplicate_key": {
+      "count": 1,
+      "samples": [
+        {
+          "record": 4,
+          "line_start": 4,
+          "line_end": 4,
+          "first_record": 3
+        }
+      ]
+    },
+    "formula_like_cell": {
+      "count": 1,
+      "samples": [
+        {
+          "record": 8,
+          "line_start": 8,
+          "line_end": 8,
+          "column": 3
+        }
+      ]
+    },
+    "invalid_number": {
+      "count": 2,
+      "samples": [
+        {
+          "record": 6,
+          "line_start": 6,
+          "line_end": 6,
+          "column": 3,
+          "header": "金额"
+        },
+        {
+          "record": 8,
+          "line_start": 8,
+          "line_end": 8,
+          "column": 3,
+          "header": "金额"
+        }
+      ]
+    }
+  },
+  "positions": "CSV logical record number (header=1) and physical line range",
+  "sample_limit_per_issue": 20,
+  "notes": [
+    "Source values remain text; no changes or business calculations were made.",
+    "Duplicate keys are exact text matches; conflicts need human review.",
+    "Numeric columns accept finite Decimal syntax only; currency symbols, grouping separators and percent suffixes need an explicit business conversion.",
+    "Formula-like cells are leads for review, not confirmed errors. Values are omitted from samples."
+  ]
+}

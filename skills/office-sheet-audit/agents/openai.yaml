@@ -1,0 +1,4 @@
+interface:
+  display_name: "办公表格整理与核对"
+  short_description: "保留原始台账，核对重复、空值、公式和汇总口径，并逐项记录异常与验证范围"
+  default_prompt: "用 $office-sheet-audit 核对这份台账，先列出异常、判断依据和需要业务确认的口径。"

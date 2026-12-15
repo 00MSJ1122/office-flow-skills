@@ -1,0 +1,123 @@
+--- upstream/office-meeting-actions/SKILL.md
++++ remix/office-meeting-actions/SKILL.md
+@@ -1,97 +1,43 @@
+ ---
+-name: meeting-notes-to-actions
+-description: Converts raw meeting notes or transcripts into a four-part record - a 3-5 sentence summary, the decisions actually made, an action table with owner, verb-phrased action, due date, and status, and the open questions - without inventing owners, dates, or tasks. Use when someone pastes notes and asks "pull the action items out of this", "summarize this meeting", "who owns what from this transcript", or "what did we actually decide". Do NOT use for preparing the agenda before a meeting happens - use meeting-agenda instead - or for turning extracted actions into engineering tickets - use jira-ticket-writer instead.
+-metadata:
+-  title: "Meeting Notes to Actions"
++name: office-meeting-actions
++description: "把会议记录或聊天纪要整理为有来源的决策、待办与待确认事项，核对负责人、截止日期和承诺冲突。适用于会后纪要、行动项提取、跨部门任务交接。"
++license: MIT
+ ---
+ 
+-# Meeting Notes to Actions
++# 会议纪要转待办
+ 
+-The expensive failure with meeting notes is not messiness - it is the commitment that silently evaporates because nobody wrote down who owns it. This skill extracts, rather than reformats: decisions and commitments come out of the noise, gaps in ownership are made loudly visible instead of papered over, and nothing is invented that was not in the room.
++从记录中提取已达成的结论与承诺，帮助下一位执行者知道做什么、谁负责、何时完成、依据在哪里。用用户的语言表达。
+ 
+-## Operating procedure
++## 输入与来源
+ 
+-### Step 1: gather inputs
++接受原始笔记、聊天记录或转写，不要求用户先整理。保留行号、消息 ID 或时间戳；没有定位标记时，给原始段落加 L001 之类的编号，不能用重排后的摘要代替原始证据。
+ 
+-- The raw material: notes, transcript, chat log, or bullet dump. Accept it as-is.
+-- The meeting date if stated or supplied - relative dates like "Friday" can only be resolved to a calendar date when the meeting date is known; otherwise keep the relative form exactly as written.
+-- Attendee names if available, used only to disambiguate ("Alex" when two Alexes attended); never to guess owners.
++会议日期、时区和参与人如未提供，先完成不依赖它们的提取。原文缺失或过少时，说明可提取的范围，不补造承诺。
+ 
+-If the notes are too thin to extract from (no verbs, no names), say so and return what is extractable rather than padding.
++## 分类与核对
+ 
+-### Step 2: extract in three passes
++- **决策**：明确通过、否决或确认的选择。讨论方案、试探意见和“要不要”属于待确认。
++- **已确认待办**：明确的承诺或指派。“我来做”“请张三负责”可以提取；“也许”“建议”“我们是不是该”不自动变成执行任务。
++- **待确认事项**：责任人缺失、任务尚未被接受、日期有歧义、承诺相互矛盾。记录它们，不隐藏缺口。
+ 
+-Pass the material three times, one lens per pass - a single pass reliably misses commitments buried inside discussion:
++负责人只来自原文。未指定则写“待分配”；多人共同负责时保留原名单并标出“牵头待确认”，不为满足单负责人格式擅自挑人。代词只能在上下文明确时解析。
+ 
+-1. Decisions: a choice between options that was settled. "We're going with quarterly billing" is a decision. Something debated but left open is not - it goes to Open Questions.
+-2. Commitments: any first-person or assigned promise - "I'll handle X", "Priya will send Y", "we should do Z by Friday" - becomes an action item.
+-3. Unresolved threads: questions raised and dropped, disagreements without a settlement, "let's discuss offline."
++同一交付物的重复承诺合并，但保留来源。后一句只有明确替代、取消或更新前一句时才能覆盖；两条矛盾记录没有明确更新关系时，保留冲突。任务取消后不要继续显示为待执行。
+ 
+-Collapse duplicate mentions of the same action into one row, keeping the most specific phrasing and the latest stated date.
++## 日期与状态
+ 
+-### Step 3: apply the action-item rules
++同时保留原始截止表达与规范日期。只有会议日期已知、日历和语义无歧义时才换算；“下周一”“月底”“三个工作日”缺少基准、工作日历或时区时，写“待确认”，不要用当前聊天日期补足。
+ 
+-- Owner: exactly one name per action, preserved exactly as written in the notes. If no owner was named, write UNASSIGNED - visibly, in caps - so the gap gets fixed in review rather than discovered at the deadline. Never assign the note-taker, the meeting organizer, or the most plausible person by inference.
+-- Action: phrase as a verb-first instruction ("Send the pricing draft to sales"), never a topic ("Pricing draft"). A topic cannot be done; a verb can.
+-- Due: only when explicitly stated. Resolve relative dates ("by Friday") to calendar dates only if the meeting date is known. Otherwise write TBD. Do not infer urgency into a date.
+-- Status: default "Not started" unless the notes say the work already began.
++未指定时间不能补成 18:00；未指定年份不能仅凭今天猜年份。“周五”究竟指哪一周有歧义时保留原话。
+ 
+-### Step 4: assemble the four sections, in order
++未谈到进度时写“进度未说明”。只有原文表明已经开始、完成、受阻或取消时才给相应状态。截止日期过去不自动意味着任务已失败。
+ 
+-1. Summary - 3 to 5 sentences: what was discussed and why it mattered. No filler, no play-by-play.
+-2. Decisions - one line each: the decision plus the rationale if one was stated.
+-3. Action items - the table: Owner · Action · Due · Status.
+-4. Open questions / follow-ups - each with who should resolve it, if that was stated.
++日期与冲突示例见 [references/extraction.md](references/extraction.md)。
+ 
+-### Step 5: verify against the source
++## 输出
+ 
+-Before returning, check every table row traces to a specific line in the notes. If a row cannot be pointed back to the source, delete it - an invented action is worse than a missed one, because it spends someone's time on work nobody asked for.
++输出简短摘要、决策、待办表和待确认项。表格列为：ID、交付物/动作、负责人、原始截止、规范日期、状态、来源。摘要长度按材料决定，不为凑句数增加事实。
+ 
+-## Worked extraction example
++每条决策和待办必须能回指来源；只有建议时可以明确写“没有确认的决策/待办”。CSV 导出可用本包 [assets/actions-template.csv](assets/actions-template.csv) 的列结构，使用正确 CSV 引号规则。
+ 
+-Raw notes:
+-
+-```
+-- pricing discussion went long. sarah thinks we should test $49, marc pushing $59
+-- decided: go with $49 for the beta cohort, revisit after 100 signups
+-- marc: "I'll get the updated pricing page copy to design by Thursday"
+-- need someone to set up the signup dashboard before launch - nobody volunteered
+-- also sarah mentioned the pricing page again later, marc said "yeah yeah Thursday"
+-- legal review of new ToS?? tabled
+-```
+-
+-Extracted:
+-
+-Decisions:
+-- Beta cohort priced at $49; revisit after 100 signups. (Rationale: test lower price point first.)
+-
+-| Owner | Action | Due | Status |
+-|-------|--------|-----|--------|
+-| Marc | Send updated pricing page copy to design | Thursday | Not started |
+-| UNASSIGNED | Set up the signup dashboard before launch | TBD | Not started |
+-
+-Open questions:
+-- Legal review of the new ToS - tabled; no owner named.
+-
+-Note what the rules did: the two mentions of Marc's pricing-page task collapsed into one row; the dashboard task kept its commitment but exposed the ownership gap as UNASSIGNED rather than guessing Sarah; "Thursday" stayed relative because no meeting date was given; the $49-vs-$59 debate produced one decision line, not two actions; and the ToS item landed in open questions because "tabled" is not a decision.
+-
+-## Deliverable
+-
+-Produce the four-section record - summary, decisions, action table (Owner · Action · Due · Status), open questions - where every row is traceable to the source notes, every ownerless action reads UNASSIGNED, and every unstated date reads TBD.
+-
+-## Do NOT
+-
+-- Do not invent owners, dates, or tasks. The output's value is that it can be trusted; one fabricated row poisons the whole table.
+-- Do not quietly drop ownerless actions or assign them to a plausible person - UNASSIGNED in caps is the feature, not a formatting failure.
+-- Do not phrase actions as topics; "Q3 offsite" is not an action, "Book venue for Q3 offsite" is.
+-- Do not promote debated-but-unsettled items to Decisions; they belong in Open Questions.
+-- Do not editorialize or add advice. The role is recorder, not participant - neutral and factual, unless the user explicitly asks for recommendations.
+-- Do not paraphrase names or normalize spellings; preserve them exactly as written.
+-
+-## Quality bar
+-
+-- All four sections present, in order; the summary is 3-5 sentences.
+-- Every action row has all four columns filled (with UNASSIGNED / TBD where applicable) and starts with a verb.
+-- No duplicate rows for the same commitment.
+-- Every decision and action traces to a specific line in the source.
+-- Zero content exists in the output that did not exist, at least implicitly, in the notes.
++返回前逐条检查：动作是否真被承诺、负责人是否有依据、日期是否擅自补足、重复与冲突是否正确处理。默认只生成记录；不自动发消息、分派工单、邀请日历或创建提醒。

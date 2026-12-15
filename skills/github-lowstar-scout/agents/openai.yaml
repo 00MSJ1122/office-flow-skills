@@ -1,0 +1,4 @@
+interface:
+  display_name: "低星 Skill 搜索器"
+  short_description: "筛选少于指定星标的 GitHub Skill，记录许可证、源码路径和固定提交"
+  default_prompt: "用 $github-lowstar-scout 找 5 个少于 50 星的代码审查 Skill，并给出二改建议。"
